@@ -6,13 +6,13 @@
       dark
     >
       <div>
-        <a href="https://github.com/m1k1o/neko-rooms" style="text-decoration: none; color:white">neko-rooms</a>
+        <a href="https://flepflix.com" style="text-decoration: none; color:white">FLEPFLIX</a>
       </div>
 
       <v-spacer></v-spacer>
 
       <div>
-        by <a href="https://m1k1o.net" style="text-decoration: none; color:white">m1k1o</a>
+        por <a href="https://flepflix.com" style="text-decoration: none; color:white">FLEPFLIX</a>
       </div>
     </v-app-bar>
 

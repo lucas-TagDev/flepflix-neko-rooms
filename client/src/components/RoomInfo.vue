@@ -13,11 +13,11 @@
       type="warning"
       v-else-if="!settings"
     >
-      <p><strong>Room not loaded!</strong></p>
-      <p class="mb-0">Check your internet connectivity. Try to recreate room.</p>
+      <p><strong>Sala não carregada!</strong></p>
+      <p class="mb-0">Verifique sua conexão com a internet. Tente recriar a sala.</p>
     </v-alert>
     <template v-else>
-      <div class="my-3 headline">Room members</div>
+      <div class="my-3 headline">Membros da sala</div>
       <v-row v-if="stats">
         <v-col class="text-center">
           <div class="mb-3">
@@ -37,10 +37,10 @@
             <template v-slot:default>
               <thead>
                 <tr>
-                  <th> Dispaly name </th>
-                  <th class="text-center"> Is Hosting </th>
-                  <th class="text-center"> Is Admin </th>
-                  <th class="text-center"> Is Muted </th>
+                  <th> Nome exibido </th>
+                  <th class="text-center"> É host </th>
+                  <th class="text-center"> É admin </th>
+                  <th class="text-center"> Está mudo </th>
                 </tr>
               </thead>
               <tbody v-if="stats.members.length > 0">
@@ -62,92 +62,93 @@
               </tbody>
               <tbody v-else>
                 <tr>
-                  <td style="pointer-events: none;" colspan="4" class="text-center">no members</td>
+                  <td style="pointer-events: none;" colspan="4" class="text-center">nenhum membro</td>
                 </tr>
               </tbody>
             </template>
           </v-simple-table>
         </v-col>
       </v-row>
+
       <template v-if="statsErr && room.running">
         <v-alert
           border="left"
           type="info"
           v-if="room.status.includes('starting')"
         >
-          <p><strong>Room stats are not available.</strong></p>
-          <p class="mb-0">Because room is currently starting. They will be availalbe soon.</p>
+          <p><strong>Estatísticas da sala não estão disponíveis.</strong></p>
+          <p class="mb-0">Porque a sala está iniciando. Elas estarão disponíveis em breve.</p>
         </v-alert>
         <v-alert
           border="left"
           type="warning"
           v-else
         >
-          <p><strong>Room stats are not available.</strong></p>
+          <p><strong>Estatísticas da sala não estão disponíveis.</strong></p>
           <p class="mb-0">{{ statsErr }}</p>
         </v-alert>
       </template>
-      
+
       <div class="text-center mt-3">
-        <v-btn @click="LoadStats" :loading="statsLoading" :disabled="!room.running">Reload</v-btn>
+        <v-btn @click="LoadStats" :loading="statsLoading" :disabled="!room.running">Recarregar</v-btn>
       </div>
 
-      <div class="my-3 headline">Main settings</div>
+      <div class="my-3 headline">Configurações principais</div>
       <v-simple-table>
         <template v-slot:default>
           <tbody>
-            <tr><th style="width:50%;"> Name </th><td>{{ settings.name }}</td></tr>
-            <tr><th> Neko image </th><td>{{ settings.neko_image }}</td></tr>
-            <tr><th> User password </th><td>
-              <RoomLink :roomId="roomId" :password="settings.user_pass" label="invite link for users" />
+            <tr><th style="width:50%;"> Nome </th><td>{{ settings.name }}</td></tr>
+            <tr><th> Imagem Neko </th><td>{{ settings.neko_image }}</td></tr>
+            <tr><th> Senha do usuário </th><td>
+              <RoomLink :roomId="roomId" :password="settings.user_pass" label="link de convite para usuários" />
             </td></tr>
-            <tr><th> Admin password </th><td>
-              <RoomLink :roomId="roomId" :password="settings.admin_pass" label="invite link for admins" />
+            <tr><th> Senha do admin </th><td>
+              <RoomLink :roomId="roomId" :password="settings.admin_pass" label="link de convite para admins" />
             </td></tr>
-            <tr v-if="!usesMux"><th> Max connections </th><td>
+            <tr v-if="!usesMux"><th> Conexões máximas </th><td>
               <template v-if="settings.max_connections > 0">{{ settings.max_connections }}</template>
-              <i v-else>not limited because uses mux</i>
+              <i v-else>ilimitado porque usa mux</i>
             </td></tr>
-            <tr><th> Control protection </th><td>{{ settings.control_protection }}</td></tr>
-            <tr><th> Implicit Control </th><td>{{ settings.implicit_control }}</td></tr>
+            <tr><th> Proteção de controle </th><td>{{ settings.control_protection }}</td></tr>
+            <tr><th> Controle implícito </th><td>{{ settings.implicit_control }}</td></tr>
           </tbody>
         </template>
       </v-simple-table>
 
-      <div class="my-3 headline">Video settings</div>
+      <div class="my-3 headline">Configurações de vídeo</div>
       <v-simple-table>
         <template v-slot:default>
           <tbody>
-            <tr><th style="width:50%;"> Screen </th><td>{{ settings.screen }}</td></tr>
-            <tr><th> Video codec </th><td>{{ settings.video_codec }}</td></tr>
-            <tr><th> Video bitrate </th><td>{{ settings.video_bitrate }}</td></tr>
-            <tr><th> Video pipeline </th><td>{{ settings.video_pipeline }}</td></tr>
-            <tr><th> Video max fps </th><td>{{ settings.video_max_fps }}</td></tr>
+            <tr><th style="width:50%;"> Tela </th><td>{{ settings.screen }}</td></tr>
+            <tr><th> Codec de vídeo </th><td>{{ settings.video_codec }}</td></tr>
+            <tr><th> Taxa de bits do vídeo </th><td>{{ settings.video_bitrate }}</td></tr>
+            <tr><th> Pipeline de vídeo </th><td>{{ settings.video_pipeline }}</td></tr>
+            <tr><th> FPS máximo </th><td>{{ settings.video_max_fps }}</td></tr>
           </tbody>
         </template>
       </v-simple-table>
 
-      <div class="my-3 headline">Audio settings</div>
+      <div class="my-3 headline">Configurações de áudio</div>
       <v-simple-table>
         <template v-slot:default>
           <tbody>
-            <tr><th style="width:50%;"> Audio codec </th><td>{{ settings.audio_codec }}</td></tr>
-            <tr><th> Audio bitrate </th><td>{{ settings.audio_bitrate }}</td></tr>
-            <tr><th> Audio pipeline </th><td>{{ settings.audio_pipeline }}</td></tr>
+            <tr><th style="width:50%;"> Codec de áudio </th><td>{{ settings.audio_codec }}</td></tr>
+            <tr><th> Taxa de bits do áudio </th><td>{{ settings.audio_bitrate }}</td></tr>
+            <tr><th> Pipeline de áudio </th><td>{{ settings.audio_pipeline }}</td></tr>
           </tbody>
         </template>
       </v-simple-table>
 
-      <div class="my-3 headline">Broadcast settings</div>
+      <div class="my-3 headline">Configurações de transmissão</div>
       <v-simple-table>
         <template v-slot:default>
           <tbody>
-            <tr><th style="width:50%;"> Broadcast pipeline </th><td>{{ settings.broadcast_pipeline }}</td></tr>
+            <tr><th style="width:50%;"> Pipeline de transmissão </th><td>{{ settings.broadcast_pipeline }}</td></tr>
           </tbody>
         </template>
       </v-simple-table>
 
-      <div class="my-3 headline">Environment variables</div>
+      <div class="my-3 headline">Variáveis de ambiente</div>
       <v-simple-table>
         <template v-slot:default>
           <tbody>
@@ -157,7 +158,7 @@
       </v-simple-table>
 
       <template v-if="settings.labels && Object.keys(settings.labels).length > 0">
-        <div class="my-3 headline">Labels</div>
+        <div class="my-3 headline">Rótulos</div>
         <v-simple-table>
           <template v-slot:default>
             <tbody>
@@ -168,7 +169,7 @@
       </template>
 
       <template v-if="settings.mounts && settings.mounts.length > 0">
-        <div class="my-3 headline">Mounts</div>
+        <div class="my-3 headline">Montagens</div>
         <v-simple-table>
           <template v-slot:default>
             <tbody>
@@ -178,43 +179,43 @@
         </v-simple-table>
       </template>
 
-      <div class="my-3 headline">Resources</div>
+      <div class="my-3 headline">Recursos</div>
       <v-simple-table>
         <template v-slot:default>
           <tbody>
-            <tr><th style="width:50%;"> CPUs </th><td :title="settings.resources.nano_cpus"><span v-if="settings.resources.nano_cpus">{{ settings.resources.nano_cpus | nanocpus }}</span><i v-else>--undefined--</i></td></tr>
-            <tr><th> Memory </th><td :title="settings.resources.memory"><span v-if="settings.resources.memory">{{ settings.resources.memory | memory }}</span><i v-else>--undefined--</i></td></tr>
-            <tr><th> CPU Shares </th><td :title="settings.resources.cpu_shares"><span v-if="settings.resources.cpu_shares">{{ settings.resources.cpu_shares }}</span><i v-else>--undefined--</i></td></tr>
-            <tr><th> Shared memory </th><td :title="settings.resources.shm_size">{{ settings.resources.shm_size | memory }}</td></tr>
-            <tr><th> GPUs </th><td><span v-if="settings.resources.gpus && settings.resources.gpus.length > 0">{{ settings.resources.gpus.join(",") }}</span><i v-else>--not used--</i></td></tr>
-            <tr><th> Devices </th><td><span v-if="settings.resources.devices && settings.resources.devices.length > 0">{{ settings.resources.devices.join(",") }}</span><i v-else>--none--</i></td></tr>
+            <tr><th style="width:50%;"> CPUs </th><td :title="settings.resources.nano_cpus"><span v-if="settings.resources.nano_cpus">{{ settings.resources.nano_cpus | nanocpus }}</span><i v-else>--não definido--</i></td></tr>
+            <tr><th> Memória </th><td :title="settings.resources.memory"><span v-if="settings.resources.memory">{{ settings.resources.memory | memory }}</span><i v-else>--não definido--</i></td></tr>
+            <tr><th> Participação de CPU </th><td :title="settings.resources.cpu_shares"><span v-if="settings.resources.cpu_shares">{{ settings.resources.cpu_shares }}</span><i v-else>--não definido--</i></td></tr>
+            <tr><th> Memória compartilhada </th><td :title="settings.resources.shm_size">{{ settings.resources.shm_size | memory }}</td></tr>
+            <tr><th> GPUs </th><td><span v-if="settings.resources.gpus && settings.resources.gpus.length > 0">{{ settings.resources.gpus.join(",") }}</span><i v-else>--não usado--</i></td></tr>
+            <tr><th> Dispositivos </th><td><span v-if="settings.resources.devices && settings.resources.devices.length > 0">{{ settings.resources.devices.join(",") }}</span><i v-else>--nenhum--</i></td></tr>
           </tbody>
         </template>
       </v-simple-table>
 
-      <div class="my-3 headline">Network</div>
+      <div class="my-3 headline">Rede</div>
       <v-simple-table>
         <template v-slot:default>
           <tbody>
-            <tr><th style="width:50%;"> Hostname </th><td>{{ settings.hostname }}</td></tr>
-            <tr><th> DNS </th><td><span v-if="settings.dns">{{ settings.dns.join(", ") }}</span><i v-else>--system-default--</i></td></tr>
+            <tr><th style="width:50%;"> Nome do host </th><td>{{ settings.hostname }}</td></tr>
+            <tr><th> DNS </th><td><span v-if="settings.dns">{{ settings.dns.join(", ") }}</span><i v-else>--padrão do sistema--</i></td></tr>
           </tbody>
         </template>
       </v-simple-table>
 
-      <div class="my-3 headline">Browser policy</div>
+      <div class="my-3 headline">Política do navegador</div>
       <v-simple-table v-if="settings.browser_policy">
         <template v-slot:default>
           <tbody>
-            <tr><th> Type </th><td>{{ settings.browser_policy.type }}</td></tr>
-            <tr><th> Path </th><td>{{ settings.browser_policy.path }}</td></tr>
-            <tr><th> Content </th><td>
+            <tr><th> Tipo </th><td>{{ settings.browser_policy.type }}</td></tr>
+            <tr><th> Caminho </th><td>{{ settings.browser_policy.path }}</td></tr>
+            <tr><th> Conteúdo </th><td>
               <v-simple-table>
                 <template v-slot:default>
                   <tbody>
-                    <tr><th> Extensions </th><td>{{ BrowserExtensions(settings.browser_policy.content.extensions).join(', ') }}</td></tr>
-                    <tr><th> Developer tools </th><td>{{ settings.browser_policy.content.developer_tools }}</td></tr>
-                    <tr><th> Persistent data </th><td>{{ settings.browser_policy.content.persistent_data }}</td></tr>
+                    <tr><th> Extensões </th><td>{{ BrowserExtensions(settings.browser_policy.content.extensions).join(', ') }}</td></tr>
+                    <tr><th> Ferramentas de desenvolvedor </th><td>{{ settings.browser_policy.content.developer_tools }}</td></tr>
+                    <tr><th> Dados persistentes </th><td>{{ settings.browser_policy.content.persistent_data }}</td></tr>
                   </tbody>
                 </template>
               </v-simple-table>
@@ -222,7 +223,7 @@
           </tbody>
         </template>
       </v-simple-table>
-      <div v-else> none </div>
+      <div v-else> nenhum </div>
     </template>
   </div>
 </template>
@@ -264,7 +265,7 @@ export default class RoomInfo extends Vue {
     this.statsErr = ""
     this.settings = null
     this.settingsLoading = true
-  
+
     try {
       this.settings = await this.$store.dispatch('ROOMS_SETTINGS', roomId)
       if (this.room.running) {
@@ -293,7 +294,7 @@ export default class RoomInfo extends Vue {
   @Watch('room.status')
   async LoadStats() {
     this.statsLoading = true
-  
+
     try {
       const stats = await this.$store.dispatch('ROOMS_STATS', this.roomId)
       stats.members.sort(function(a: RoomMember, b: RoomMember) {
@@ -335,7 +336,7 @@ export default class RoomInfo extends Vue {
         text: string;
         value: Record<BrowserPolicyTypeEnum, BrowserPolicyExtension>;
       }) => [value[this.settings.browser_policy.type], text])*/
-    
+
     const obj = {} as Record<string, string>
     for (const { value, text } of this.$store.state.browserPolicyExtensions) {
       const id = value[this.settings.browser_policy.type].id
@@ -351,3 +352,4 @@ export default class RoomInfo extends Vue {
   }
 }
 </script>
+
